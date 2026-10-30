@@ -3497,7 +3497,7 @@ int nxdn_dcall_data(dsd_opts * opts, dsd_state * state, int type, uint8_t * Mess
         fprintf (stderr, "\n ");
         nmea_sentence_checker(opts, state, state->dmr_pdu_sf[0]+8, 0, total_bytes);
       }
-      else if (opcode == 0x83 && nmea == 0)
+      else if ((opcode == 0x83 || opcode == 0x84) && nmea == 0)
       {
 
         if (total_bytes < 6) //6 for CRC32 and 2 byte header
